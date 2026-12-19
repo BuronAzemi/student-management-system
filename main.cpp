@@ -16,7 +16,7 @@ class student{
 string Lendet[10]={"Matematike 1", "BIE 1", "Fizike 1", "Bazat e Programimit", "Shkathesi Komunikuese", "Vegla Baze Softuerike", "Matematike 2", "BIE 2", "Fizike 2", "Algoritmet"};
 
 int main(){
-    
+
     return 0;
 }
 
@@ -37,6 +37,11 @@ void student::lexo(){
             cin.clear();
             cin.ignore(1000, '\n');
             cout<<"Gabim! Nota duhet te jete numer prej 5 deri ne 10\n";
+            goto ShkrimiINotes;
+        }
+        if(cin.peek() != '\n'){
+            cin.ignore(1000, '\n');
+            cout<<"Gabim! Notat duhet te jete numer i plote\n";
             goto ShkrimiINotes;
         }
         if(notat[i]<5||notat[i]>10){
