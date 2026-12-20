@@ -11,6 +11,7 @@ class student{
 
     public:
     void lexo();
+    void shtyp();
     double notaMesatare();    
     int NrProvimeve();
 };
@@ -52,7 +53,19 @@ void student::lexo(){
         }
     }
 
+}; 
+void student::shtyp(){
+    cout<<"\nIndeksi: "<<indeksi<<endl;
+    cout<<"Emri: "<<emri<<endl;
+    cout<<"Mbiemri: "<<mbiemri<<endl;
+    cout<<"Drejtimi: "<<drejtimi<<endl;
+    for(int i=0; i<10; i++){
+        cout<<"Nota["<<setw(2)<<right<<i+1<<"] - "<<setw(25)<<left<<Lendet[i]<<" = "<<notat[i]<<endl;
+    }
+    cout<<"Nr. i provimeve te kaluara: "<<NrProvimeve()<<endl;
+    cout<<"Nota mesatare: "<<fixed<<setprecision(2)<<notaMesatare()<<endl;
 };
+
 
 double student::notaMesatare(){
     double shuma = 0;
