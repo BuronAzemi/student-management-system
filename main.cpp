@@ -8,9 +8,12 @@ class student{
         string emri, mbiemri;
         string drejtimi;
         int notat[10];
-    
+
     public:
-        void lexo();
+    void lexo();
+    void shtyp();
+    double notaMesatare();    
+    int NrProvimeve();
 };
 
 string Lendet[10]={"Matematike 1", "BIE 1", "Fizike 1", "Bazat e Programimit", "Shkathesi Komunikuese", "Vegla Baze Softuerike", "Matematike 2", "BIE 2", "Fizike 2", "Algoritmet"};
@@ -50,4 +53,35 @@ void student::lexo(){
         }
     }
 
+}; 
+void student::shtyp(){
+    cout<<"\nIndeksi: "<<indeksi<<endl;
+    cout<<"Emri: "<<emri<<endl;
+    cout<<"Mbiemri: "<<mbiemri<<endl;
+    cout<<"Drejtimi: "<<drejtimi<<endl;
+    for(int i=0; i<10; i++){
+        cout<<"Nota["<<setw(2)<<right<<i+1<<"] - "<<setw(25)<<left<<Lendet[i]<<" = "<<notat[i]<<endl;
+    }
+    cout<<"Nr. i provimeve te kaluara: "<<NrProvimeve()<<endl;
+    cout<<"Nota mesatare: "<<fixed<<setprecision(2)<<notaMesatare()<<endl;
 };
+
+
+double student::notaMesatare(){
+    double shuma = 0;
+    for (int i=0;i<10;i++){
+        if((notat[i]>5)&(notat[i]<=10)){
+            shuma+=notat[i];
+     }
+   }
+   return shuma/10.0;
+}    
+
+int student::NrProvimeve()
+{
+    int np=0;
+    for (int i=0;i<10;i++)
+        if ((notat[i]>5)&&(notat[i]<=10))
+            np=np+1;
+    return np;
+}
