@@ -8,9 +8,10 @@ class student{
         string emri, mbiemri;
         string drejtimi;
         int notat[10];
-    
+
     public:
         void lexo();
+        int NrProvimeve();
 };
 
 string Lendet[10]={"Matematike 1", "BIE 1", "Fizike 1", "Bazat e Programimit", "Shkathesi Komunikuese", "Vegla Baze Softuerike", "Matematike 2", "BIE 2", "Fizike 2", "Algoritmet"};
@@ -51,3 +52,12 @@ void student::lexo(){
     }
 
 };
+
+int student::NrProvimeve()
+{
+    int np=0;
+    for (int i=0;i<10;i++)
+        if ((notat[i]>5)&&(notat[i]<=10))
+            np=np+1;
+    return np;
+}
