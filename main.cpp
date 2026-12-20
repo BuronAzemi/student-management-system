@@ -8,11 +8,46 @@ class student{
         string emri, mbiemri;
         string drejtimi;
         int notat[10];
+    
+    public:
+        void lexo();
 };
 
-string Lendet[]={"Matematike 1", "BIE 1", "Fizike 1", "Bazat e Programimit", "Shkathesi Komunikuese", "Vegla Baze Softuerike", "Matematike 2", "BIE 2", "Fizike 2", "Algoritmet"};
+string Lendet[10]={"Matematike 1", "BIE 1", "Fizike 1", "Bazat e Programimit", "Shkathesi Komunikuese", "Vegla Baze Softuerike", "Matematike 2", "BIE 2", "Fizike 2", "Algoritmet"};
 
 int main(){
-    
+
     return 0;
 }
+
+void student::lexo(){
+    cout<<"Indeksi: ";
+    cin>>indeksi;
+    cout<<"Emri: ";
+    cin>>emri;
+    cout<<"Mbiemri: ";
+    cin>>mbiemri;
+    cout<<"Drejtimi: ";
+    cin>>drejtimi;
+    for(int i=0; i<10; i++){
+        ShkrimiINotes:
+        cout<<"Nota["<<setw(2)<<right<<i+1<<"] - "<< setw(25)<<left<< Lendet[i]<<  " =";
+        cin >> notat[i];
+        if(cin.fail()){
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout<<"Gabim! Nota duhet te jete numer prej 5 deri ne 10\n";
+            goto ShkrimiINotes;
+        }
+        if(cin.peek() != '\n'){
+            cin.ignore(1000, '\n');
+            cout<<"Gabim! Notat duhet te jete numer i plote\n";
+            goto ShkrimiINotes;
+        }
+        if(notat[i]<5||notat[i]>10){
+            cout<<"Gabim! Notat e pranueshme jane: 5, 6, 7, 8, 9 dhe 10\n";
+            goto ShkrimiINotes;
+        }
+    }
+
+};
